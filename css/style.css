@@ -1,0 +1,287 @@
+/* ==========================================================
+   SPICY ZOUMIS
+   Sommaire : 1. Réglages  2. Bases  3. Menu  4. Accueil
+   5. Concerts  6. Groupe  7. Vidéos  8. Voyage  9. Formules
+   10. Répertoire  11. Contact  12. Pied de page  13. Mobile
+   ========================================================== */
+
+/* ---------- 1. RÉGLAGES : couleurs et polices du site ---------- */
+:root {
+  --jaune: #fcb818;
+  --citron: #ffe92e;
+  --orange: #f5822a;
+  --rouge: #d93a1e;
+  --creme: #fff3d0;
+  --ciel: #acdaf3;
+  --bleu: #1170b8;
+  --nuit: #0a425a;
+  --vert: #0b7a66;
+  --encre: #232a4d;
+
+  --trait: 3px solid var(--encre);
+  --ombre: 6px 6px 0 var(--encre);
+  --titre: "Titan One", "Arial Black", sans-serif;
+  --main: "Patrick Hand SC", "Comic Sans MS", cursive;
+  --texte: "Nunito Sans", system-ui, sans-serif;
+}
+
+/* ---------- 2. BASES ---------- */
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+body {
+  margin: 0;
+  background: var(--jaune);
+  color: var(--encre);
+  font: 17px/1.6 var(--texte);
+  overflow-x: clip;
+}
+h1, h2, h3, p, ul { margin: 0; padding: 0; }
+ul { list-style: none; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-underline-offset: 3px; }
+h2 { font: 400 clamp(32px, 4.6vw, 52px)/1.08 var(--titre); text-wrap: balance; }
+h3 { font: 400 27px/1.1 var(--titre); }
+:focus-visible { outline: 4px solid var(--bleu); outline-offset: 3px; border-radius: 6px; }
+
+.bande { padding: clamp(56px, 7vw, 100px) max(5vw, 20px); border-top: var(--trait); }
+.dedans { max-width: 1180px; margin: auto; }
+
+.bouton {
+  display: inline-block;
+  padding: 10px 24px;
+  border: var(--trait);
+  border-radius: 999px;
+  background: var(--rouge);
+  color: #fff;
+  font: 400 22px/1.2 var(--main);
+  font-variant-ligatures: none;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 4px 4px 0 var(--encre);
+  transition: transform .15s, box-shadow .15s;
+}
+.bouton:hover { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--encre); }
+.bouton:active { transform: translate(4px, 4px); box-shadow: none; }
+.bouton-clair { background: var(--creme); color: var(--encre); }
+
+.evitement { position: absolute; left: -999px; z-index: 20; background: #fff; padding: 12px; }
+.evitement:focus { left: 8px; top: 8px; }
+.sans-js { padding: 20px; background: var(--creme); }
+
+/* ---------- 3. MENU ---------- */
+.menu {
+  position: sticky; top: 0; z-index: 10;
+  display: flex; align-items: center; gap: 22px;
+  padding: 7px max(3vw, 16px);
+  background: var(--jaune);
+  border-bottom: var(--trait);
+}
+.menu-logo { margin-right: auto; }
+.menu nav { display: flex; gap: 24px; }
+.menu nav a { font: 400 21px/44px var(--main); font-variant-ligatures: none; text-decoration: none; }
+.menu nav a:hover { text-decoration: underline; text-decoration-thickness: 3px; }
+.menu .bouton { font-size: 19px; padding: 9px 18px; box-shadow: none; }
+.menu-bouton { display: none; }
+
+/* ---------- 4. ACCUEIL ---------- */
+.accueil {
+  --globe: max(1700px, 118vw);     /* diamètre de la Terre */
+  --ecart: 13.5deg;                /* distance entre deux tigres */
+  --tigre: clamp(118px, 18.5svh, 182px); /* largeur d'un tigre */
+  position: relative;
+  height: clamp(640px, calc(100svh - 75px), 900px);
+  overflow: hidden;
+  text-align: center;
+  padding: clamp(18px, 3.4vh, 40px) 20px 0;
+  background: linear-gradient(var(--jaune), var(--orange) 52%, #e8442a 88%);
+}
+.accueil::before {                 /* trame de points, comme une affiche imprimée */
+  content: ""; position: absolute; inset: 0;
+  background: radial-gradient(circle, #ffe92e88 2px, transparent 2.5px) 0 0/13px 13px;
+  -webkit-mask: linear-gradient(transparent 25%, #000);
+  mask: linear-gradient(transparent 25%, #000);
+}
+.accueil > * { position: relative; }
+.accueil h1 img { width: min(1000px, 94%, 125svh); margin: auto; }
+.accroche { font: 400 clamp(25px, 3vw, 36px)/1.2 var(--main); font-variant-ligatures: none; margin-top: 2px; }
+.actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 14px; }
+.accueil > .terre {
+  position: absolute;
+  top: calc(100% - 135px);
+  left: 50%;
+  width: var(--globe); height: var(--globe);
+  margin-left: calc(var(--globe) / -2);
+}
+.globe { width: 100%; height: 100%; animation: tourner 160s linear infinite; }
+.tigre {
+  position: absolute; bottom: calc(100% - 14px); left: 50%;
+  width: calc(var(--tigre) * var(--taille));
+  padding: 0; border: 0; background: none; cursor: pointer;
+  transform-origin: 50% calc(100% - 14px + var(--globe) / 2);
+  transform: translateX(-50%) rotate(calc(var(--angle) * var(--ecart)));
+}
+.tigre img { width: 100%; transform-origin: 50% 100%; animation: marcher .9s ease-in-out infinite alternate; }
+.tigre:nth-of-type(even) img { animation-delay: -.9s; }
+.tigre.joue img { animation: sauter .45s ease-out; }
+.accueil > .astuce {
+  position: absolute; left: 0; right: 0; bottom: 14px;
+  color: #fff; font: 400 21px/1.2 var(--main); font-variant-ligatures: none;
+}
+@keyframes tourner { to { transform: rotate(-360deg); } }
+@keyframes marcher { from { transform: rotate(-4deg); } 50% { transform: translateY(-7px); } to { transform: rotate(4deg); } }
+@keyframes sauter { 40% { transform: translateY(-46px) scale(1.08, .96) rotate(-5deg); } }
+
+/* ---------- 5. CONCERTS ---------- */
+.concerts-grille { display: grid; grid-template-columns: 1.25fr 1fr; gap: clamp(32px, 6vw, 80px); align-items: center; }
+.dates { margin-top: 22px; }
+.dates li {
+  display: grid; grid-template-columns: 118px 1fr auto; gap: 2px 18px; align-items: center;
+  padding: 14px 0; border-top: var(--trait);
+}
+.dates time { font: 400 25px/1.05 var(--titre); }
+.dates time small { display: block; font: 700 15px/1.3 var(--texte); }
+.dates strong { display: block; font: 400 24px/1.2 var(--main); font-variant-ligatures: none; }
+.dates .heure { font: 400 23px/1 var(--main); }
+.dates .vide { display: block; padding: 22px; border: var(--trait); border-radius: 14px; background: var(--creme); }
+details summary { font: 400 23px/44px var(--main); cursor: pointer; }
+.concerts details { margin-top: 18px; }
+.affiches { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.affiches button { padding: 0; border: var(--trait); background: none; cursor: zoom-in; box-shadow: var(--ombre); transition: transform .2s; }
+.affiches button:nth-child(odd) { transform: rotate(-2.5deg); }
+.affiches button:nth-child(even) { transform: rotate(2.5deg) translateY(22px); }
+.affiches button:hover { transform: scale(1.03); }
+.agrandie { border: 0; padding: 0; background: none; max-width: 96vw; max-height: 96vh; overflow: visible; }
+.agrandie::backdrop { background: #232a4de6; }
+.agrandie img { max-height: 84vh; width: auto; margin-top: 12px; }
+
+/* ---------- 6. LE GROUPE ---------- */
+.groupe { background: var(--ciel); }
+.intro { display: grid; grid-template-columns: 1fr 1fr; gap: 20px clamp(28px, 5vw, 64px); align-items: end; }
+.membres { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 34px 22px; margin-top: 44px; }
+.membres li { text-align: center; }
+.membres img { width: 148px; margin: 0 auto 12px; border: var(--trait); border-radius: 50%; background: #fff; box-shadow: 4px 4px 0 var(--rouge); transition: transform .2s; }
+.membres li:hover img { transform: rotate(-5deg) scale(1.05); }
+.membres h3 { font-size: 23px; }
+.membres .instrument { font: 400 21px/1.3 var(--main); font-variant-ligatures: none; color: #a92411; }
+.membres .bio { font-size: 15px; line-height: 1.45; margin-top: 4px; }
+
+/* ---------- 7. VIDÉOS ET PHOTOS ---------- */
+.videos { background: var(--nuit); color: #fff; padding-bottom: 0; }
+.videos-grille { display: grid; grid-template-columns: 2fr 1fr; gap: 22px; margin-top: 30px; }
+.video { position: relative; display: flex; flex-direction: column; }
+.video:first-child { grid-row: span 2; }
+.video .cadre { position: relative; aspect-ratio: 16/9; border: 3px solid var(--citron); border-radius: 12px; overflow: hidden; background: #000; }
+.video button { position: absolute; inset: 0; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; }
+.video button img { width: 100%; height: 100%; object-fit: cover; transition: transform .3s; }
+.video button:hover img { transform: scale(1.04); }
+.video button::after {              /* bouton lecture */
+  content: ""; position: absolute; inset: 0; margin: auto; width: 72px; height: 72px;
+  border: var(--trait); border-radius: 50%;
+  background: linear-gradient(var(--encre), var(--encre)) 0 0/0 0, var(--citron);
+}
+.video button::before {
+  content: ""; position: absolute; z-index: 1; inset: 0; margin: auto; left: 6px; width: 26px; height: 30px;
+  background: var(--encre); clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+.video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.video h3 { font-size: 21px; margin-top: 12px; }
+.video:first-child h3 { font-size: 28px; }
+.video p { font-size: 16px; }
+.note { margin-top: 26px; font-size: 16px; }
+.photos {
+  display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x proximity;
+  margin: 44px calc(max(5vw, 20px) * -1) 0; padding: 0 max(5vw, 20px) 44px;
+  scrollbar-color: var(--citron) transparent;
+}
+.photos img { flex: none; height: 230px; width: auto; max-width: none; aspect-ratio: 3; background: var(--bleu); border-radius: 10px; scroll-snap-align: center; }
+
+/* ---------- 8. LE VOYAGE ---------- */
+.voyage { background: var(--vert); color: #fff; }
+.banniere { width: 100%; border: var(--trait); border-radius: 14px; box-shadow: var(--ombre); }
+.voyage-texte { display: grid; grid-template-columns: 1fr 1.5fr; gap: 20px clamp(28px, 5vw, 64px); margin-top: 44px; }
+.voyage-texte p + p { margin-top: 14px; }
+
+/* ---------- 9. FORMULES ---------- */
+.formules { background: var(--rouge); }
+.formules h2 { color: #fff; }
+.tickets { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr)); gap: 30px; margin-top: 34px; }
+.ticket { display: flex; flex-direction: column; align-items: flex-start; padding: 30px; background: var(--creme); border: var(--trait); border-radius: 18px; box-shadow: var(--ombre); }
+.ticket h3 { font-size: 32px; }
+.ticket .resume { font: 400 24px/1.3 var(--main); font-variant-ligatures: none; color: #a92411; margin: 4px 0 12px; }
+.ticket ul { margin: 16px 0 22px; padding-left: 20px; list-style: disc; }
+.ticket .bas { display: flex; flex-wrap: wrap; gap: 14px 24px; align-items: center; margin-top: auto; }
+.ticket .prix { font: 400 27px/1 var(--titre); }
+
+/* ---------- 10. RÉPERTOIRE ---------- */
+.repertoire { background: var(--creme); }
+.morceaux { columns: 3 260px; column-gap: 40px; margin-top: 30px; }
+.morceaux li { break-inside: avoid; padding: 7px 0; line-height: 1.25; }
+.morceaux strong { display: block; font: 400 25px/1.15 var(--main); font-variant-ligatures: none; }
+.morceaux li:nth-child(3n+1) strong { color: #b52a12; }
+.morceaux li:nth-child(3n+2) strong { color: #0b6a58; }
+.morceaux span { font-size: 15px; }
+
+/* ---------- 11. CONTACT ---------- */
+.contact-grille { display: grid; grid-template-columns: 1.15fr 1fr; gap: clamp(40px, 6vw, 80px); }
+.contact-intro { margin-top: 12px; }
+form { margin: 24px 0; padding: 26px; background: var(--creme); border: var(--trait); border-radius: 18px; box-shadow: var(--ombre); }
+label { display: block; font-weight: 700; margin-bottom: 4px; }
+input, select, textarea {
+  width: 100%; min-height: 46px; padding: 9px 12px; margin-bottom: 16px;
+  border: 2px solid var(--encre); border-radius: 10px; background: #fff; color: var(--encre);
+  font: 16px/1.5 var(--texte);
+}
+.deux { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; }
+.apres-envoi:not(:empty) { margin-top: 18px; }
+.apres-envoi .bouton { margin-top: 10px; font-size: 19px; }
+.questions { margin-top: 24px; }
+.questions details { border-top: var(--trait); padding: 6px 0; }
+.questions details:last-child { border-bottom: var(--trait); }
+.questions summary { padding: 9px 0; line-height: 1.25; }
+.questions p { padding-bottom: 14px; }
+
+/* ---------- 12. PIED DE PAGE ---------- */
+footer {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 40px;
+  padding: 34px max(5vw, 20px); background: var(--encre); color: #fff;
+}
+footer nav { display: flex; flex-wrap: wrap; gap: 4px 28px; }
+footer nav a { line-height: 44px; }
+
+/* Page mentions légales */
+.page-texte { max-width: 760px; margin: auto; padding: 50px 20px 80px; }
+.page-texte h2 { font-size: 28px; margin: 34px 0 8px; }
+
+/* ---------- 13. ÉCRANS PLUS PETITS ---------- */
+@media (max-width: 960px) {
+  .menu-bouton {
+    display: block; min-height: 44px; padding: 0 16px; border: var(--trait); border-radius: 999px;
+    background: var(--creme); color: var(--encre); font: 400 19px/1 var(--main); cursor: pointer;
+  }
+  .menu { gap: 10px; }
+  .menu nav { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; gap: 0; padding: 10px 20px 18px; background: var(--jaune); border-bottom: var(--trait); }
+  .menu nav.ouvert { display: flex; }
+  .menu nav a { font-size: 26px; line-height: 50px; }
+  .concerts-grille, .intro, .voyage-texte, .contact-grille { grid-template-columns: 1fr; }
+  .affiches { max-width: 460px; }
+}
+@media (max-width: 720px) {
+  .accueil { --globe: 1050px; --ecart: 14.5deg; --tigre: 122px; height: clamp(560px, calc(100svh - 75px), 700px); padding-top: 34px; }
+  .accueil h1 img { width: min(100%, 560px); }
+  .accroche { margin-top: 12px; }
+  .videos-grille { grid-template-columns: 1fr; }
+  .photos img { height: 150px; }
+}
+@media (max-width: 520px) {
+  .dates li { grid-template-columns: 96px 1fr; }
+  .dates .heure { grid-column: 2; }
+  .membres { grid-template-columns: 1fr 1fr; gap: 28px 14px; }
+  .deux { grid-template-columns: 1fr; }
+  form { padding: 20px 16px; }
+}
+
+/* Pour les personnes qui préfèrent moins d'animations */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

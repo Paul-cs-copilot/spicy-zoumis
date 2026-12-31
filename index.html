@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Spicy Zoumis, fanfare pop, rock, funk et New Orleans à Paris</title>
+  <meta name="description" content="Les Spicy Zoumis, fanfare parisienne d'une quinzaine de musiciens. Pop, rock, funk et New Orleans pour vos mariages, festivals et soirées. Devis sur demande.">
+  <meta name="theme-color" content="#fcb818">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:title" content="Spicy Zoumis, la fanfare qui sort les griffes">
+  <meta property="og:description" content="Pop, rock, funk et New Orleans, de 8 à 15 musiciens.">
+  <!-- Quand vous aurez votre nom de domaine, mettez ici l'adresse complète de l'image. -->
+  <meta property="og:image" content="images/partage.jpg">
+  <link rel="icon" href="images/favicon.png">
+  <link rel="stylesheet" href="css/polices.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<a class="evitement" href="#contenu">Aller au contenu</a>
+
+<!-- ============ MENU ============ -->
+<header class="menu">
+  <a class="menu-logo" href="#accueil"><img src="images/logo.webp" alt="Spicy Zoumis, retour en haut" width="58" height="58"></a>
+  <button class="menu-bouton" type="button" aria-expanded="false" aria-controls="menu-liens">Menu</button>
+  <nav id="menu-liens" aria-label="Menu principal">
+    <a href="#concerts">Concerts</a>
+    <a href="#groupe">Le groupe</a>
+    <a href="#videos">Vidéos</a>
+    <a href="#voyage">Le voyage</a>
+    <a href="#formules">Formules</a>
+    <a href="#repertoire">Répertoire</a>
+  </nav>
+  <a class="bouton" href="#contact">Nous réserver</a>
+</header>
+
+<main id="contenu">
+
+<!-- ============ ACCUEIL ============ -->
+<section class="accueil" id="accueil">
+  <h1><img src="images/titre.webp" alt="Spicy Zoumis" width="1903" height="357" fetchpriority="high"></h1>
+  <p class="accroche">La fanfare qui sort les griffes</p>
+  <p class="actions">
+    <a class="bouton" href="#contact">Nous réserver</a>
+    <a class="bouton bouton-clair" href="#videos">Nous écouter</a>
+  </p>
+
+  <!-- Les tigres défilent sur la Terre. --angle : leur place sur le globe. -->
+  <div class="terre">
+    <svg class="globe" viewBox="0 0 1000 1000" aria-hidden="true">
+      <defs>
+        <path id="ile-a" d="M438 14c38-12 92-8 116 6 22 14-6 26 12 44 16 18-14 44-40 40-22-4-20 26-42 30-24 4-30-26-24-44 6-16-28-18-38-34-10-18-4-36 16-42z"/>
+        <path id="ile-b" d="M452 24c26-14 70-6 86 10 12 14-14 22-6 38 8 18-20 30-34 20-16-10-30 8-46-4-20-16-24-50 0-64z"/>
+      </defs>
+      <circle cx="500" cy="500" r="500" fill="#0a425a"/>
+      <circle cx="500" cy="500" r="488" fill="#1170b8"/>
+      <g fill="#22a88c">
+        <use href="#ile-a"/>
+        <use href="#ile-b" transform="rotate(34 500 500)"/>
+        <use href="#ile-a" transform="rotate(72 500 500)"/>
+        <use href="#ile-b" transform="rotate(108 500 500)"/>
+        <use href="#ile-a" transform="rotate(146 500 500)"/>
+        <use href="#ile-b" transform="rotate(182 500 500)"/>
+        <use href="#ile-a" transform="rotate(218 500 500)"/>
+        <use href="#ile-b" transform="rotate(254 500 500)"/>
+        <use href="#ile-a" transform="rotate(290 500 500)"/>
+        <use href="#ile-b" transform="rotate(326 500 500)"/>
+      </g>
+    </svg>
+    <button class="tigre" type="button" data-son="trompette" style="--angle:-2;--taille:.92"><img src="images/tigre-trompette.webp" alt="Faire jouer le tigre à la trompette" width="572" height="494"></button>
+    <button class="tigre" type="button" data-son="caisse" style="--angle:-1;--taille:1.08"><img src="images/tigre-caisse.webp" alt="Faire jouer le tigre à la caisse claire" width="577" height="510"></button>
+    <button class="tigre" type="button" data-son="soubassophone" style="--angle:0;--taille:1.04"><img src="images/tigre-soubassophone.webp" alt="Faire jouer le tigre au soubassophone" width="510" height="744"></button>
+    <button class="tigre" type="button" data-son="saxo" style="--angle:1;--taille:.94"><img src="images/tigre-saxo.webp" alt="Faire jouer le tigre au saxophone" width="490" height="505"></button>
+    <button class="tigre" type="button" data-son="euphonium" style="--angle:2;--taille:.92"><img src="images/tigre-euphonium.webp" alt="Faire jouer le tigre à l'euphonium" width="476" height="517"></button>
+  </div>
+  <p class="astuce">Appuyez sur les tigres, ils jouent</p>
+</section>
+
+<!-- ============ CONCERTS ============ (contenu/concerts.js) -->
+<section class="bande concerts" id="concerts">
+  <div class="dedans concerts-grille">
+    <div>
+      <h2>Prochains concerts</h2>
+      <ul class="dates" id="concerts-a-venir"></ul>
+      <details>
+        <summary>Concerts passés</summary>
+        <ul class="dates" id="concerts-passes"></ul>
+      </details>
+    </div>
+    <div class="affiches" id="affiches"></div>
+  </div>
+</section>
+
+<!-- ============ LE GROUPE ============ (contenu/membres.js) -->
+<section class="bande groupe" id="groupe">
+  <div class="dedans">
+    <div class="intro">
+      <h2>Une quinzaine de musiciens, zéro chaise</h2>
+      <p>Les Spicy Zoumis se sont rencontrés à la fanfare de CentraleSupélec. Depuis, ils jouent dans la rue, dans les mariages, dans les ferias et sous l'Arc de Triomphe, debout, avec des chorégraphies.</p>
+    </div>
+    <ul class="membres" id="membres"></ul>
+  </div>
+</section>
+
+<!-- ============ VIDÉOS ET PHOTOS ============ (contenu/videos.js) -->
+<section class="bande videos" id="videos">
+  <div class="dedans">
+    <h2>Montez le son</h2>
+    <div class="videos-grille" id="liste-videos"></div>
+    <p class="note">La vidéo est chargée depuis YouTube quand vous cliquez. <a href="https://www.youtube.com/@SpicyZoumis">Voir toute la chaîne</a></p>
+  </div>
+  <div class="photos" id="photos" tabindex="0" role="region" aria-label="Photos du groupe, à faire défiler"></div>
+</section>
+
+<!-- ============ LE VOYAGE ============ -->
+<section class="bande voyage" id="voyage">
+  <div class="dedans">
+    <img class="banniere" src="images/banniere.webp" alt="Bannière illustrée : quatre tigres musiciens entre les montagnes d'Amérique du Sud et les toits de Paris" width="1280" height="642" loading="lazy">
+    <div class="voyage-texte">
+      <h2>Six mois en Amérique du Sud</h2>
+      <div>
+        <p>En 2026, on est partis au Chili et au Pérou avec nos instruments, comme membres de Fanfares Sans Frontières. Au programme : des concerts, des rencontres et du temps passé auprès d'associations locales.</p>
+        <p>En mai et juin, on a vécu quatre semaines au CIMA, un centre qui accueille des enfants au Pérou. On a partagé leur quotidien, joué au foot, et surtout fait découvrir nos instruments.</p>
+        <p><a href="https://www.instagram.com/spicyzoumis/">Revoir le voyage sur Instagram</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FORMULES ============ (contenu/formules.js) -->
+<section class="bande formules" id="formules">
+  <div class="dedans">
+    <h2>Une fanfare à votre taille</h2>
+    <div class="tickets" id="liste-formules"></div>
+  </div>
+</section>
+
+<!-- ============ RÉPERTOIRE ============ (contenu/morceaux.js) -->
+<section class="bande repertoire" id="repertoire">
+  <div class="dedans">
+    <h2>De Lady Gaga à Goran Bregović</h2>
+    <ul class="morceaux" id="morceaux"></ul>
+  </div>
+</section>
+
+<!-- ============ QUESTIONS ET CONTACT ============ (contenu/questions.js) -->
+<section class="bande contact" id="contact">
+  <div class="dedans contact-grille">
+    <div>
+      <h2>On joue chez vous ?</h2>
+      <p class="contact-intro">Racontez-nous votre événement, on vous répond avec un devis.</p>
+      <form id="formulaire">
+        <label for="nom">Votre nom</label>
+        <input id="nom" name="nom" autocomplete="name" required>
+        <div class="deux">
+          <div><label for="evenement">Type d'événement</label>
+            <select id="evenement" name="evenement">
+              <option>Mariage</option><option>Anniversaire</option><option>Festival</option><option>Entreprise</option><option>Bar ou soirée</option><option>Autre</option>
+            </select></div>
+          <div><label for="formule">Formule</label>
+            <select id="formule" name="formule"><option>Je ne sais pas encore</option></select></div>
+          <div><label for="date">Date</label><input id="date" name="date" type="date"></div>
+          <div><label for="lieu">Lieu</label><input id="lieu" name="lieu" placeholder="Ville ou adresse"></div>
+        </div>
+        <label for="message">Votre projet</label>
+        <textarea id="message" name="message" rows="4" required></textarea>
+        <button class="bouton" type="submit">Préparer mon e-mail</button>
+        <div class="apres-envoi" id="apres-envoi" role="status"></div>
+      </form>
+      <p>Ou directement : <a href="mailto:spicyzoumis@gmail.com">spicyzoumis@gmail.com</a></p>
+    </div>
+    <div>
+      <h2>Bon à savoir</h2>
+      <div class="questions" id="questions"></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ PIED DE PAGE ============ -->
+<footer>
+  <img src="images/logo.webp" alt="" width="110" height="110" loading="lazy">
+  <nav aria-label="Liens utiles">
+    <a href="https://www.instagram.com/spicyzoumis/">Instagram</a>
+    <a href="https://www.youtube.com/@SpicyZoumis">YouTube</a>
+    <a href="https://infopouet.fr/fanfare/spicy-zoumis">Info Pouet</a>
+    <a href="mailto:spicyzoumis@gmail.com">E-mail</a>
+    <a href="mentions-legales.html">Mentions légales</a>
+  </nav>
+</footer>
+
+<!-- Affiche en grand -->
+<dialog class="agrandie" id="agrandie" aria-label="Affiche en grand">
+  <button class="bouton bouton-clair" type="button">Fermer</button>
+  <img alt="">
+</dialog>
+
+<noscript><p class="sans-js">Activez JavaScript pour voir les dates et les vidéos, ou écrivez-nous à spicyzoumis@gmail.com.</p></noscript>
+
+<!-- Les contenus à modifier -->
+<script src="contenu/concerts.js"></script>
+<script src="contenu/membres.js"></script>
+<script src="contenu/videos.js"></script>
+<script src="contenu/formules.js"></script>
+<script src="contenu/morceaux.js"></script>
+<script src="contenu/questions.js"></script>
+<!-- Le fonctionnement du site -->
+<script src="js/affichage.js"></script>
+<script src="js/interactions.js"></script>
+</body>
+</html>

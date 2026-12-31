@@ -1,0 +1,79 @@
+/* AFFICHAGE : place les contenus du dossier contenu/ dans la page.
+   Pour changer une date, un membre ou un morceau, modifiez contenu/, pas ce fichier. */
+
+// Raccourci : écrit une liste dans l'élément qui porte cet identifiant.
+const remplir = (id, liste, modele) => {
+  document.getElementById(id).innerHTML = liste.map(modele).join("");
+};
+
+// Protège les caractères spéciaux (& < > ") pour qu'un texte ne casse jamais la page.
+const propre = (texte) =>
+  String(texte ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+
+/* ---------- Concerts ---------- */
+const enDate = (texte) => {
+  const [annee, mois, jour] = texte.split("-").map(Number);
+  return new Date(annee, mois - 1, jour);
+};
+const aujourdhui = new Date();
+aujourdhui.setHours(0, 0, 0, 0);
+
+const aVenir = CONCERTS.filter((c) => enDate(c.date) >= aujourdhui).sort((a, b) => enDate(a.date) - enDate(b.date));
+const passes = CONCERTS.filter((c) => enDate(c.date) < aujourdhui).sort((a, b) => enDate(b.date) - enDate(a.date));
+
+const ligneConcert = (c) => {
+  const date = enDate(c.date);
+  const titre = c.lien ? `<a href="${propre(c.lien)}">${propre(c.titre)}</a>` : propre(c.titre);
+  return `<li>
+    <time datetime="${propre(c.date)}">${date.toLocaleDateString("fr-FR", { day: "numeric", month: "short" })}<small>${date.getFullYear()}</small></time>
+    <div><strong>${titre}</strong>${propre(c.lieu)}</div>
+    <span class="heure">${propre(c.heure)}</span>
+  </li>`;
+};
+
+remplir("concerts-a-venir", aVenir, ligneConcert);
+remplir("concerts-passes", passes, ligneConcert);
+
+if (aVenir.length === 0) {
+  document.getElementById("concerts-a-venir").innerHTML = `<li class="vide">
+    <strong>Les prochaines dates arrivent bientôt</strong>
+    Suivez <a href="https://www.instagram.com/spicyzoumis/">@spicyzoumis</a> pour ne rien rater, ou <a href="#contact">invitez-nous chez vous</a>.
+  </li>`;
+}
+
+remplir("affiches", [...aVenir, ...passes].filter((c) => c.affiche).slice(0, 2), (c) =>
+  `<button type="button"><img src="images/${propre(c.affiche)}" alt="Affiche : ${propre(c.titre)}, ${propre(c.lieu)}" width="905" height="1280" loading="lazy"></button>`);
+
+/* ---------- Le groupe ---------- */
+remplir("membres", MEMBRES, (m) => `<li>
+  <img src="images/membres/${propre(m.portrait)}" alt="Portrait dessiné : ${propre(m.prenom)}" width="320" height="320" loading="lazy">
+  <h3>${propre(m.prenom)}</h3>
+  <p class="instrument">${propre(m.instrument || "Instrument à préciser")}</p>
+  <p class="bio">${propre(m.texte || "Présentation à venir")}</p>
+</li>`);
+
+/* ---------- Vidéos et photos ---------- */
+remplir("liste-videos", VIDEOS, (v) => `<article class="video">
+  <div class="cadre"><button type="button" data-video="${propre(v.id)}" aria-label="Lire la vidéo : ${propre(v.titre)}">
+    <img src="https://i.ytimg.com/vi/${propre(v.id)}/hqdefault.jpg" alt="" loading="lazy">
+  </button></div>
+  <h3>${propre(v.titre)}</h3>
+  <p>${propre(v.detail)}</p>
+</article>`);
+
+remplir("photos", PHOTOS, (p) =>
+  `<img src="images/photos/${propre(p.fichier)}" alt="${propre(p.description)}" loading="lazy">`);
+
+/* ---------- Formules ---------- */
+remplir("liste-formules", FORMULES, (f) => `<article class="ticket">
+  <h3>${propre(f.nom)}</h3>
+  <p class="resume">${propre(f.resume)}</p>
+  <p>${propre(f.texte)}</p>
+  <ul>${f.points.map((p) => `<li>${propre(p)}</li>`).join("")}</ul>
+  <div class="bas"><p class="prix">${propre(f.prix)}</p><a class="bouton" href="#contact" data-formule="${propre(f.nom)}">Demander un devis</a></div>
+</article>`);
+document.getElementById("formule").innerHTML += FORMULES.map((f) => `<option>${propre(f.nom)}</option>`).join("");
+
+/* ---------- Répertoire et questions ---------- */
+remplir("morceaux", MORCEAUX, (m) => `<li><strong>${propre(m.titre)}</strong><span>${propre(m.artiste)}</span></li>`);
+remplir("questions", QUESTIONS, (q) => `<details><summary>${propre(q.question)}</summary><p>${propre(q.reponse)}</p></details>`);
