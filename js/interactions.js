@@ -27,18 +27,40 @@ document.getElementById("affiches").addEventListener("click", (e) => {
 });
 fenetre.addEventListener("click", () => fenetre.close());
 
-/* ---------- Vidéos : YouTube n'est chargé qu'au clic ---------- */
-document.getElementById("liste-videos").addEventListener("click", (e) => {
-  const bouton = e.target.closest("[data-video]");
-  if (!bouton) return;
+/* ---------- Vidéos : rien n'est chargé avant le clic ---------- */
+const listeVideos = document.getElementById("liste-videos");
+
+const lecteurYoutube = (id) => {
   const lecteur = document.createElement("iframe");
-  lecteur.src = `https://www.youtube-nocookie.com/embed/${bouton.dataset.video}?autoplay=1`;
-  lecteur.title = bouton.getAttribute("aria-label");
+  lecteur.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1`;
   lecteur.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
   lecteur.referrerPolicy = "strict-origin-when-cross-origin";
+  return lecteur;
+};
+const lecteurFichier = (fichier, cadrage) => {
+  const lecteur = document.createElement("video");
+  lecteur.src = `videos/${encodeURIComponent(fichier)}`;
+  lecteur.controls = true;
+  lecteur.autoplay = true;
+  lecteur.playsInline = true;          // sur iPhone, lit la vidéo dans la page
+  lecteur.style.objectPosition = `50% ${cadrage}`;
+  return lecteur;
+};
+const arreterVideos = (sauf) => listeVideos.querySelectorAll("video").forEach((v) => v !== sauf && v.pause());
+
+listeVideos.addEventListener("click", (e) => {
+  const bouton = e.target.closest("button");
+  if (!bouton) return;
+  const { video, fichier, cadrage } = bouton.dataset;
+  const lecteur = fichier ? lecteurFichier(fichier, cadrage) : lecteurYoutube(video);
+  lecteur.title = bouton.getAttribute("aria-label");
+  arreterVideos();
+  arreterExtrait();
   bouton.replaceWith(lecteur);
   lecteur.focus();
 });
+// Une vidéo relancée coupe les autres vidéos du site et le tigre en cours.
+listeVideos.addEventListener("play", (e) => { arreterVideos(e.target); arreterExtrait(); }, true);
 
 /* ---------- Les tigres jouent quand on les touche ----------
    Chaque tigre joue l'extrait choisi dans contenu/tigres.js. Sans extrait, le navigateur
@@ -128,6 +150,7 @@ document.querySelectorAll(".tigre").forEach((tigre) => {
     const son = TIGRES[tigre.dataset.son];
     const dejaEnCours = tigreEnCours === tigre;
     arreterExtrait();
+    arreterVideos();
     if (dejaEnCours) return;           // un deuxième clic arrête la musique
     if (son?.fichier) jouerExtrait(tigre, son);
     else jouerPetitesNotes(tigre);
