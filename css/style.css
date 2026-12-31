@@ -216,7 +216,8 @@ details summary { font: 400 23px/44px var(--main); cursor: pointer; }
 
 /* ---------- 10. RÉPERTOIRE ---------- */
 .repertoire { background: var(--creme); }
-.morceaux { columns: 3 260px; column-gap: 40px; margin-top: 30px; }
+.style-musical { margin-top: 36px; font-size: 28px; }
+.morceaux { columns: 3 260px; column-gap: 40px; margin-top: 12px; }
 .morceaux li { break-inside: avoid; padding: 7px 0; line-height: 1.25; }
 .morceaux strong { display: block; font: 400 25px/1.15 var(--main); font-variant-ligatures: none; }
 .morceaux li:nth-child(3n+1) strong { color: #b52a12; }
