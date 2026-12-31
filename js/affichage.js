@@ -46,7 +46,7 @@ remplir("affiches", [...aVenir, ...passes].filter((c) => c.affiche).slice(0, 2),
 
 /* ---------- Le groupe ---------- */
 remplir("membres", MEMBRES, (m) => `<li>
-  <img src="images/${m.portrait ? `membres/${propre(m.portrait)}` : "logo.webp"}" alt="${m.portrait ? `Portrait dessiné : ${propre(m.prenom)}` : ""}" width="320" height="320" loading="lazy">
+  <img src="images/${m.portrait ? `membres/${propre(m.portrait)}` : "logo.webp"}" alt="${m.portrait ? `Portrait : ${propre(m.prenom)}` : ""}" width="320" height="320" loading="lazy">
   <h3>${propre(m.prenom)}</h3>
   <p class="instrument">${propre(m.instrument || "Instrument à préciser")}</p>
   <p class="bio">${propre(m.texte || "Présentation à venir")}</p>
