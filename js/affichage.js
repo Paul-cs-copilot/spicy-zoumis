@@ -46,7 +46,7 @@ remplir("affiches", [...aVenir, ...passes].filter((c) => c.affiche).slice(0, 2),
 
 /* ---------- Le groupe ---------- */
 remplir("membres", MEMBRES, (m) => `<li>
-  <img src="images/membres/${propre(m.portrait)}" alt="Portrait dessiné : ${propre(m.prenom)}" width="320" height="320" loading="lazy">
+  <img src="images/${m.portrait ? `membres/${propre(m.portrait)}` : "logo.webp"}" alt="${m.portrait ? `Portrait dessiné : ${propre(m.prenom)}` : ""}" width="320" height="320" loading="lazy">
   <h3>${propre(m.prenom)}</h3>
   <p class="instrument">${propre(m.instrument || "Instrument à préciser")}</p>
   <p class="bio">${propre(m.texte || "Présentation à venir")}</p>
@@ -75,5 +75,7 @@ remplir("liste-formules", FORMULES, (f) => `<article class="ticket">
 document.getElementById("formule").innerHTML += FORMULES.map((f) => `<option>${propre(f.nom)}</option>`).join("");
 
 /* ---------- Répertoire et questions ---------- */
-remplir("morceaux", MORCEAUX, (m) => `<li><strong>${propre(m.titre)}</strong><span>${propre(m.artiste)}</span></li>`);
+remplir("morceaux", STYLES, (style) => `<h3 class="style-musical">${propre(style)}</h3>
+<ul class="morceaux">${MORCEAUX.filter((m) => m.style === style).map((m) =>
+  `<li><strong>${propre(m.titre)}</strong><span>${propre(m.artiste)}</span></li>`).join("")}</ul>`);
 remplir("questions", QUESTIONS, (q) => `<details><summary>${propre(q.question)}</summary><p>${propre(q.reponse)}</p></details>`);
