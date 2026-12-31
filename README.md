@@ -9,7 +9,8 @@ Ouvrez `index.html` dans un navigateur pour voir le site. YouTube peut refuser d
 | Une date de concert, une affiche | `contenu/concerts.js` |
 | Un membre, son instrument, son texte | `contenu/membres.js` |
 | Le son d'un tigre | `contenu/tigres.js`, avec un MP3 dans `sons/` |
-| Une vidéo, une photo | `contenu/videos.js` |
+| Une vidéo YouTube, une photo | `contenu/videos.js` |
+| Un court extrait vidéo | `contenu/videos.js`, avec un MP4 dans `videos/` et son aperçu dans `images/videos/` |
 | Une formule, un prix | `contenu/formules.js` |
 | Un morceau du répertoire | `contenu/morceaux.js` |
 | Une question fréquente | `contenu/questions.js` |
@@ -47,11 +48,16 @@ Prévenez les autres avant un gros changement, pour ne pas modifier le même fic
 - `js/interactions.js` : menu, vidéos, sons des tigres, formulaire
 - `images/` : dessins, affiches, portraits et photos
 - `sons/` : les extraits joués par les tigres
+- `videos/` : les courts extraits vidéo (les longues vidéos restent sur YouTube)
 - `polices/` : les trois polices du site, déclarées dans `css/polices.css`
 
 ## Ajouter une image
 
 Utilisez des fichiers `.webp` ou `.jpg` de moins de 400 Ko, sans espace ni accent dans le nom. Les portraits sont des carrés de 320 pixels. Les photos de la galerie sont affichées en bandeau, trois fois plus larges que hautes.
+
+## Ajouter un extrait vidéo
+
+Utilisez un `.mp4` de moins de 10 Mo, sans espace ni accent dans le nom. Renommer un `.MOV` d'iPhone ne suffit pas toujours : exportez-le en MP4 (H.264) pour qu'il soit lu partout. L'aperçu est une capture de la vidéo, en 16/9. Au-delà d'une minute, préférez YouTube.
 
 ## Avant la mise en ligne
 

@@ -54,8 +54,10 @@ remplir("membres", MEMBRES, (m) => `<li>
 
 /* ---------- Vidéos et photos ---------- */
 remplir("liste-videos", VIDEOS, (v) => `<article class="video">
-  <div class="cadre"><button type="button" data-video="${propre(v.id)}" aria-label="Lire la vidéo : ${propre(v.titre)}">
-    <img src="https://i.ytimg.com/vi/${propre(v.id)}/hqdefault.jpg" alt="" loading="lazy">
+  <div class="cadre"><button type="button" ${v.fichier
+    ? `data-fichier="${propre(v.fichier)}" data-cadrage="${propre(v.cadrage || "50%")}"`
+    : `data-video="${propre(v.id)}"`} aria-label="Lire la vidéo : ${propre(v.titre)}">
+    <img src="${v.fichier ? `images/videos/${propre(v.image)}` : `https://i.ytimg.com/vi/${propre(v.id)}/hqdefault.jpg`}" alt="" loading="lazy">
   </button></div>
   <h3>${propre(v.titre)}</h3>
   <p>${propre(v.detail)}</p>
