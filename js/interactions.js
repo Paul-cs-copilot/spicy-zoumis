@@ -41,7 +41,8 @@ document.getElementById("liste-videos").addEventListener("click", (e) => {
 });
 
 /* ---------- Les tigres jouent quand on les touche ----------
-   Les sons sont fabriqués par le navigateur, il n'y a pas de fichier audio. */
+   Chaque tigre joue l'extrait choisi dans contenu/tigres.js. Sans extrait, le navigateur
+   fabrique quelques notes. */
 let audio;
 const PHRASES = {                      // fréquences en hertz, jouées à la suite
   trompette: [466, 587, 698],
@@ -77,16 +78,59 @@ const frapperCaisse = (debut) => {
   source.connect(volume).connect(audio.destination);
   source.start(debut);
 };
+const jouerPetitesNotes = (tigre) => {
+  audio ??= new AudioContext();
+  audio.resume();
+  const debut = audio.currentTime + 0.02;
+  if (tigre.dataset.son === "caisse") [0, 0.12, 0.24, 0.42].forEach((t) => frapperCaisse(debut + t));
+  else PHRASES[tigre.dataset.son].forEach((f, i) => jouerNote(f, debut + i * 0.14));
+  tigre.classList.remove("joue");
+  void tigre.offsetWidth;              // relance l'animation si on clique plusieurs fois
+  tigre.classList.add("joue");
+};
+
+// Un seul extrait à la fois : un même lecteur sert à tous les tigres.
+const lecteurSon = new Audio();
+const astuce = document.querySelector(".astuce");
+const texteAstuce = astuce.textContent;
+let tigreEnCours = null;
+let finExtrait = Infinity;
+
+const arreterExtrait = () => {
+  lecteurSon.pause();
+  tigreEnCours?.classList.remove("danse");
+  tigreEnCours = null;
+  astuce.textContent = texteAstuce;
+};
+const jouerExtrait = async (tigre, son) => {
+  tigreEnCours = tigre;
+  tigre.classList.add("danse");
+  if (son.titre) astuce.textContent = `♪ ${son.titre}`;
+  const debut = son.debut || 0;
+  finExtrait = son.duree ? debut + son.duree : Infinity;
+  lecteurSon.src = `sons/${encodeURIComponent(son.fichier)}#t=${debut}`;
+  try {
+    await lecteurSon.play();
+  } catch (erreur) {
+    if (erreur.name === "AbortError" || tigreEnCours !== tigre) return;  // un autre tigre a pris la suite
+    console.warn(`Extrait illisible : sons/${son.fichier}`, erreur);
+    arreterExtrait();
+    jouerPetitesNotes(tigre);
+  }
+};
+lecteurSon.addEventListener("ended", arreterExtrait);
+lecteurSon.addEventListener("timeupdate", () => {
+  if (tigreEnCours && lecteurSon.currentTime >= finExtrait) arreterExtrait();
+});
+
 document.querySelectorAll(".tigre").forEach((tigre) => {
   tigre.addEventListener("click", () => {
-    audio ??= new AudioContext();
-    audio.resume();
-    const debut = audio.currentTime + 0.02;
-    if (tigre.dataset.son === "caisse") [0, 0.12, 0.24, 0.42].forEach((t) => frapperCaisse(debut + t));
-    else PHRASES[tigre.dataset.son].forEach((f, i) => jouerNote(f, debut + i * 0.14));
-    tigre.classList.remove("joue");
-    void tigre.offsetWidth;            // relance l'animation si on clique plusieurs fois
-    tigre.classList.add("joue");
+    const son = TIGRES[tigre.dataset.son];
+    const dejaEnCours = tigreEnCours === tigre;
+    arreterExtrait();
+    if (dejaEnCours) return;           // un deuxième clic arrête la musique
+    if (son?.fichier) jouerExtrait(tigre, son);
+    else jouerPetitesNotes(tigre);
   });
   tigre.addEventListener("animationend", () => tigre.classList.remove("joue"));
 });

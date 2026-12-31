@@ -8,6 +8,7 @@ Ouvrez `index.html` dans un navigateur pour voir le site. YouTube peut refuser d
 | --- | --- |
 | Une date de concert, une affiche | `contenu/concerts.js` |
 | Un membre, son instrument, son texte | `contenu/membres.js` |
+| Le son d'un tigre | `contenu/tigres.js`, avec un MP3 dans `sons/` |
 | Une vidéo, une photo | `contenu/videos.js` |
 | Une formule, un prix | `contenu/formules.js` |
 | Un morceau du répertoire | `contenu/morceaux.js` |
@@ -45,6 +46,7 @@ Prévenez les autres avant un gros changement, pour ne pas modifier le même fic
 - `js/affichage.js` : place les contenus dans la page
 - `js/interactions.js` : menu, vidéos, sons des tigres, formulaire
 - `images/` : dessins, affiches, portraits et photos
+- `sons/` : les extraits joués par les tigres
 - `polices/` : les trois polices du site, déclarées dans `css/polices.css`
 
 ## Ajouter une image

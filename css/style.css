@@ -123,12 +123,14 @@ h3 { font: 400 27px/1.1 var(--titre); }
 .tigre img { width: 100%; transform-origin: 50% 100%; animation: marcher .9s ease-in-out infinite alternate; }
 .tigre:nth-of-type(even) img { animation-delay: -.9s; }
 .tigre.joue img { animation: sauter .45s ease-out; }
+.tigre.danse img { animation: danser .5s ease-in-out infinite alternate; }
 .accueil > .astuce {
   position: absolute; left: 0; right: 0; bottom: 14px;
   color: #fff; font: 400 21px/1.2 var(--main); font-variant-ligatures: none;
 }
 @keyframes tourner { to { transform: rotate(-360deg); } }
 @keyframes marcher { from { transform: rotate(-4deg); } 50% { transform: translateY(-7px); } to { transform: rotate(4deg); } }
+@keyframes danser { from { transform: rotate(-9deg); } 50% { transform: translateY(-20px) scale(1.06); } to { transform: rotate(9deg); } }
 @keyframes sauter { 40% { transform: translateY(-46px) scale(1.08, .96) rotate(-5deg); } }
 
 /* ---------- 5. CONCERTS ---------- */

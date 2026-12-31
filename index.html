@@ -46,7 +46,7 @@
     <a class="bouton bouton-clair" href="#videos">Nous écouter</a>
   </p>
 
-  <!-- Les tigres défilent sur la Terre. --angle : leur place sur le globe. -->
+  <!-- Les tigres défilent sur la Terre. Leurs sons : contenu/tigres.js. --angle : leur place sur le globe. -->
   <div class="terre">
     <svg class="globe" viewBox="0 0 1000 1000" aria-hidden="true">
       <defs>
@@ -74,7 +74,7 @@
     <button class="tigre" type="button" data-son="saxo" style="--angle:1;--taille:.94"><img src="images/tigre-saxo.webp" alt="Faire jouer le tigre au saxophone" width="490" height="505"></button>
     <button class="tigre" type="button" data-son="euphonium" style="--angle:2;--taille:.92"><img src="images/tigre-euphonium.webp" alt="Faire jouer le tigre à l'euphonium" width="476" height="517"></button>
   </div>
-  <p class="astuce">Appuyez sur les tigres, ils jouent</p>
+  <p class="astuce" aria-live="polite">Appuyez sur les tigres, ils jouent</p>
 </section>
 
 <!-- ============ CONCERTS ============ (contenu/concerts.js) -->
@@ -200,6 +200,7 @@
 <noscript><p class="sans-js">Activez JavaScript pour voir les dates et les vidéos, ou écrivez-nous à spicyzoumis@gmail.com.</p></noscript>
 
 <!-- Les contenus à modifier -->
+<script src="contenu/tigres.js"></script>
 <script src="contenu/concerts.js"></script>
 <script src="contenu/membres.js"></script>
 <script src="contenu/videos.js"></script>
