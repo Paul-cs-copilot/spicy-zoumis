@@ -8,9 +8,9 @@
 
    Exemple : { fichier: "cuzco.mp3", titre: "Cuzco", debut: 12.5, duree: 8 }, */
 const TIGRES = {
-  trompette:     { fichier: "trompette2tomasa.m4a", titre: "", debut: 1, duree: 0 },
-  caisse:        { fichier: "trompettepastime.m4a", titre: "", debut: 1, duree: 0 },
-  soubassophone: { fichier: "", titre: "", debut: 0, duree: 0 },
+  trompette:     { fichier: "trompette2tomasa.m4a", titre: "Morceau à venir...", debut: 1, duree: 0 },
+  caisse:        { fichier: "trompettepastime.m4a", titre: "Pastime paradise", debut: 1, duree: 0 },
+  soubassophone: { fichier: "soubapastime.m4a", titre: "Pastime paradise - solo de Ruben", debut: 0, duree: 0 },
   saxo:          { fichier: "", titre: "", debut: 0, duree: 0 },
   euphonium:     { fichier: "", titre: "", debut: 0, duree: 0 },
 };
