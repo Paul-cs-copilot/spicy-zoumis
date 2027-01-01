@@ -11,6 +11,6 @@ const TIGRES = {
   trompette:     { fichier: "trompette2tomasa.m4a", titre: "Morceau à venir...", debut: 1, duree: 0 },
   caisse:        { fichier: "trompettepastime.m4a", titre: "Pastime paradise", debut: 1, duree: 0 },
   soubassophone: { fichier: "soubapastime.m4a", titre: "Pastime paradise - solo de Ruben", debut: 0, duree: 0 },
-  saxo:          { fichier: "", titre: "", debut: 0, duree: 0 },
-  euphonium:     { fichier: "", titre: "", debut: 0, duree: 0 },
+  saxo:          { fichier: "reptiliasaxo.m4a", titre: "Reptilia", debut: 0.1, duree: 0 },
+  euphonium:     { fichier: "influenceurextrait.m4a", titre: "Influenceur", debut: 0, duree: 0 },
 };
