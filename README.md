@@ -59,8 +59,11 @@ Utilisez des fichiers `.webp` ou `.jpg` de moins de 400 Ko, sans espace ni accen
 
 Utilisez un `.mp4` de moins de 10 Mo, sans espace ni accent dans le nom. Renommer un `.MOV` d'iPhone ne suffit pas toujours : exportez-le en MP4 (H.264) pour qu'il soit lu partout. L'aperçu est une capture de la vidéo, en 16/9. Au-delà d'une minute, préférez YouTube.
 
-## Avant la mise en ligne
+## Mise en ligne
 
-1. Compléter `mentions-legales.html` (éditeur et hébergeur).
+1. Compléter l'éditeur dans `mentions-legales.html`.
 2. Compléter les instruments et les textes dans `contenu/membres.js`.
-3. Dans `index.html`, remplacer `images/partage.jpg` de la ligne `og:image` par son adresse complète, avec votre nom de domaine. C'est l'image qui apparaît quand on partage le lien.
+
+Le site est publié par GitHub Pages à l'adresse https://paul-cs-copilot.github.io/spicy-zoumis/ et se met à jour à chaque changement dans `main`.
+
+Avec un nom de domaine, changez le début des adresses `og:url` et `og:image` dans `index.html` : elles servent à l'aperçu quand on partage le lien.
