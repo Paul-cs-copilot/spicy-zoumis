@@ -175,6 +175,7 @@ formulaire.addEventListener("submit", (e) => {
   const texte = [
     "Bonjour les Zoumis,", "", champ.message, "",
     `Événement : ${champ.evenement}`, `Formule : ${champ.formule}`,
+    `Fixe ou déambulation : ${champ.configuration}`,
     `Date : ${date}`, `Lieu : ${champ.lieu || "à définir"}`, "", champ.nom,
   ].join("\n");
 

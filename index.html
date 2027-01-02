@@ -166,6 +166,10 @@
           <div><label for="date">Date</label><input id="date" name="date" type="date"></div>
           <div><label for="lieu">Lieu</label><input id="lieu" name="lieu" placeholder="Ville ou adresse"></div>
         </div>
+        <label for="configuration">Fanfare fixe ou en déambulation ?</label>
+        <select id="configuration" name="configuration" required>
+          <option value="">Choisissez</option><option value="Fixe">Fixe (l'idéal pour nous)</option><option>En déambulation</option><option>Un peu des deux</option><option>Je ne sais pas encore</option>
+        </select>
         <label for="message">Votre projet</label>
         <textarea id="message" name="message" rows="4" required></textarea>
         <button class="bouton" type="submit">Préparer mon e-mail</button>
