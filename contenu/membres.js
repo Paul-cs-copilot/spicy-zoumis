@@ -6,8 +6,8 @@
    portrait   : nom d'un fichier du dossier images/membres/ (carré, 320 x 320 pixels).
                 Laissez "" et le site affichera le logo */
 const MEMBRES = [
-  { prenom: "Tonino",  instrument: "Trompette",     texte: "", portrait: "toninoportrait.webp" },
-  { prenom: "Mathieu", instrument: "Trompette",     texte: "", portrait: "mathieuportrait.webp" },
+  { prenom: "Tonino",  instrument: "Trompette",     texte: "Grand manitou, nous sommes tous à sa disposition et il sait être un peu sévère...", portrait: "toninoportrait.webp" },
+  { prenom: "Mathieu", instrument: "Trompette",     texte: "Homme à tout faire, il fait pas grand chose mais il le fait bien.", portrait: "mathieuportrait.webp" },
   { prenom: "Paul",    instrument: "Trompette",     texte: "", portrait: "paulportrait.webp" },
   { prenom: "Erwan",   instrument: "Trompette",     texte: "", portrait: "erwanportrait.webp" },
   { prenom: "Estelle",   instrument: "Trompette",     texte: "", portrait: "" },
@@ -21,6 +21,6 @@ const MEMBRES = [
   { prenom: "Célestine", instrument: "Saxophone alto",   texte: "", portrait: "" },
   { prenom: "Léo",     instrument: "Saxophone baryton",     texte: "", portrait: "leoportrait.webp" },
   { prenom: "Dionis",  instrument: "Saxophone ténor",              texte: "", portrait: "dionisportrait.webp" },
-  { prenom: "Martin",  instrument: "Saxophone ténor et Percussions",     texte: "", portrait: "martinportrait.webp" },
+  { prenom: "Martin",  instrument: "Saxophone ténor et Percussions",     texte: "Sex symbol du groupe, il lead par son déhanché", portrait: "martinportrait.webp" },
   { prenom: "Hélène",  instrument: "Percussions",   texte: "", portrait: "helene.webp" },
 ];
