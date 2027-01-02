@@ -45,10 +45,29 @@ remplir("affiches", [...aVenir, ...passes].filter((c) => c.affiche).slice(0, 2),
   `<button type="button"><img src="images/${propre(c.affiche)}" alt="Affiche : ${propre(c.titre)}, ${propre(c.lieu)}" width="905" height="1280" loading="lazy"></button>`);
 
 /* ---------- Le groupe ---------- */
+// Dessin de chaque instrument : le premier mot trouvé dans son nom donne le fichier de images/instruments/.
+const DESSINS = [
+  ["trompette", "trompette"],
+  ["trombone", "trombone"],
+  ["euphonium", "euphonium"],
+  ["soubassophone", "soubassophone"],
+  ["baryton", "saxophone-baryton"],
+  ["ténor", "saxophone-tenor"],
+  ["saxophone", "saxophone-alto"],
+  ["percussion", "percussions"],
+  ["caisse", "percussions"],
+];
+
+// Une ligne par instrument : « Saxophone ténor et Percussions » donne deux dessins.
+const lignesInstruments = (texte) => (texte || "Instrument à préciser").split(" et ").map((nom) => {
+  const dessin = DESSINS.find(([mot]) => nom.toLowerCase().includes(mot));
+  return `<p class="instrument">${dessin ? `<img src="images/instruments/${dessin[1]}.svg" alt="" width="120" height="120" loading="lazy">` : ""}<span>${propre(nom)}</span></p>`;
+}).join("");
+
 remplir("membres", MEMBRES, (m) => `<li>
-  <img src="images/${m.portrait ? `membres/${propre(m.portrait)}` : "logo.webp"}" alt="${m.portrait ? `Portrait : ${propre(m.prenom)}` : ""}" width="320" height="320" loading="lazy">
+  <img class="portrait" src="images/${m.portrait ? `membres/${propre(m.portrait)}` : "logo.webp"}" alt="${m.portrait ? `Portrait : ${propre(m.prenom)}` : ""}" width="320" height="320" loading="lazy">
   <h3>${propre(m.prenom)}</h3>
-  <p class="instrument">${propre(m.instrument || "Instrument à préciser")}</p>
+  ${lignesInstruments(m.instrument)}
   <p class="bio">${propre(m.texte || "Présentation à venir")}</p>
 </li>`);
 

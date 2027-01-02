@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <style>
+    .n{fill:none;stroke:#232a4d;stroke-width:15}
+    .t{fill:none;stroke:#ffe92e;stroke-width:6}
+    .f{stroke:#232a4d;stroke-width:4.5}
+    .j{fill:#ffe92e}.o{fill:#f99d2c}.r{fill:#e84524}.v{fill:#12937a}.b{fill:#fffaf0}.e{fill:#232a4d}
+    .l{fill:none;stroke:#232a4d;stroke-width:4.5}
+  </style>
+  <!-- contour tremblé, puis liseré crème d'autocollant -->
+  <filter id="c" x="-10%" y="-10%" width="120%" height="120%">
+    <feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="1" seed="4"/>
+    <feDisplacementMap in="SourceGraphic" scale="3.5" xChannelSelector="R" yChannelSelector="G" result="d"/>
+    <feMorphology in="d" operator="dilate" radius="2.6" result="m"/>
+    <feFlood flood-color="#fff3d0"/><feComposite in2="m" operator="in"/>
+    <feMerge><feMergeNode/><feMergeNode in="d"/></feMerge>
+  </filter>
+  <g filter="url(#c)" stroke-linecap="round" stroke-linejoin="round">
+    <ellipse class="n" cx="62" cy="87" rx="40" ry="22"/>
+    <ellipse class="t" cx="62" cy="87" rx="40" ry="22" stroke-width="8"/>
+    <path class="n" d="M38 104C46 92 58 88 74 88"/><path class="t" d="M38 104C46 92 58 88 74 88"/>
+    <path class="f r" d="M73 82l9-3v17l-9-3z"/>
+    <circle class="f j" cx="54" cy="43" r="38"/>
+    <path class="o" d="M52 9c12 3 20 10 18 22L54 42 22 58c-6-14-2-29 8-39 6-6 14-10 22-10zM88 42c1 16-9 30-25 35l-7-22z"/>
+    <path d="M30 28c-5 8-6 15-4 24M40 24c-4 6-5 10-4 16M79 40c1 9-2 17-7 24M70 46c0 6-1 10-4 14" fill="none" stroke="#e84524" stroke-width="4"/>
+    <circle cx="54" cy="43" r="11" fill="#0a425a" stroke="#e84524" stroke-width="5"/>
+  </g>
+</svg>
